@@ -4,9 +4,13 @@ import path from "path";
 import fs from "fs";
 import http from "http";
 import https from "https";
+import { analytics } from "@vercel/analytics/server";
 
 const app = express();
 let storedCookies = [];
+
+// Enable Vercel Analytics
+app.use(analytics());
 
 const staticPath = path.join(process.cwd(), "static");
 
